@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
+import 'package:myportofolio_mobile/screens/skill_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
@@ -41,10 +44,35 @@ class ItemCard extends StatelessWidget {
             return;
           }
 
+          if (item.name.toLowerCase().contains('add experience')) {
+            if (!await ensureLoggedIn(context) || !context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ExperienceFormPage()),
+            );
+            return;
+          }
+
           if (item.name.toLowerCase().contains('view project')) {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const ProjectListScreen()),
+            );
+            return;
+          }
+
+          if (item.name.toLowerCase().contains('view skill')) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SkillListScreen()),
+            );
+            return;
+          }
+
+          if (item.name.toLowerCase().contains('view experience')) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
             );
             return;
           }
