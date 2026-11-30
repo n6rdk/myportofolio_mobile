@@ -144,7 +144,10 @@ class _SkillGroup extends StatelessWidget {
                   ),
                   child: Text(
                     technology,
-                    style: TextStyle(color: colors.onSurfaceVariant, fontSize: 11),
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
+                      fontSize: 11,
+                    ),
                   ),
                 );
               }).toList(),

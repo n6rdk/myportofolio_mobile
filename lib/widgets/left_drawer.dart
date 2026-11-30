@@ -100,9 +100,7 @@ class LeftDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pushReplacement(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const ExperienceListScreen(),
-                ),
+                MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
               );
             },
           ),

@@ -123,7 +123,11 @@ class _ExperienceCard extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 5),
-                child: Icon(Icons.circle, size: 9, color: colors.onSurfaceVariant),
+                child: Icon(
+                  Icons.circle,
+                  size: 9,
+                  color: colors.onSurfaceVariant,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(

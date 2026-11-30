@@ -30,10 +30,12 @@ class ApiClient {
   Uri _uri(String path) => Uri.parse('$baseUrl$path');
 
   Future<List<Project>> getProjects() async {
-    final response = await _client.get(
-      _uri('/api/v1/projects/'),
-      headers: const {'Accept': 'application/json'},
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .get(
+          _uri('/api/v1/projects/'),
+          headers: const {'Accept': 'application/json'},
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as List<dynamic>;
@@ -46,15 +48,17 @@ class ApiClient {
     Project project, {
     required String token,
   }) async {
-    final response = await _client.post(
-      _uri('/api/v1/projects/'),
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Token $token',
-      },
-      body: jsonEncode(project.toJson()),
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .post(
+          _uri('/api/v1/projects/'),
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json; charset=UTF-8',
+            'Authorization': 'Token $token',
+          },
+          body: jsonEncode(project.toJson()),
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
@@ -62,10 +66,12 @@ class ApiClient {
   }
 
   Future<List<Experience>> getExperiences() async {
-    final response = await _client.get(
-      _uri('/api/v1/experiences/'),
-      headers: const {'Accept': 'application/json'},
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .get(
+          _uri('/api/v1/experiences/'),
+          headers: const {'Accept': 'application/json'},
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as List<dynamic>;
@@ -78,15 +84,17 @@ class ApiClient {
     Experience experience, {
     required String token,
   }) async {
-    final response = await _client.post(
-      _uri('/api/v1/experiences/'),
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Token $token',
-      },
-      body: jsonEncode(experience.toJson()),
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .post(
+          _uri('/api/v1/experiences/'),
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json; charset=UTF-8',
+            'Authorization': 'Token $token',
+          },
+          body: jsonEncode(experience.toJson()),
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
@@ -94,10 +102,12 @@ class ApiClient {
   }
 
   Future<List<Skill>> getSkills() async {
-    final response = await _client.get(
-      _uri('/api/v1/skills/'),
-      headers: const {'Accept': 'application/json'},
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .get(
+          _uri('/api/v1/skills/'),
+          headers: const {'Accept': 'application/json'},
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as List<dynamic>;
@@ -106,19 +116,18 @@ class ApiClient {
         .toList();
   }
 
-  Future<Skill> createSkill(
-    Skill skill, {
-    required String token,
-  }) async {
-    final response = await _client.post(
-      _uri('/api/v1/skills/'),
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json; charset=UTF-8',
-        'Authorization': 'Token $token',
-      },
-      body: jsonEncode(skill.toJson()),
-    ).timeout(_requestTimeout);
+  Future<Skill> createSkill(Skill skill, {required String token}) async {
+    final response = await _client
+        .post(
+          _uri('/api/v1/skills/'),
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json; charset=UTF-8',
+            'Authorization': 'Token $token',
+          },
+          body: jsonEncode(skill.toJson()),
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
@@ -126,14 +135,16 @@ class ApiClient {
   }
 
   Future<String> obtainToken(String username, String password) async {
-    final response = await _client.post(
-      _uri('/api/v1/auth/token/'),
-      headers: const {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json; charset=UTF-8',
-      },
-      body: jsonEncode({'username': username, 'password': password}),
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .post(
+          _uri('/api/v1/auth/token/'),
+          headers: const {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json; charset=UTF-8',
+          },
+          body: jsonEncode({'username': username, 'password': password}),
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
@@ -141,10 +152,12 @@ class ApiClient {
   }
 
   Future<void> logout({required String token}) async {
-    final response = await _client.post(
-      _uri('/api/v1/auth/logout/'),
-      headers: {'Authorization': 'Token $token'},
-    ).timeout(_requestTimeout);
+    final response = await _client
+        .post(
+          _uri('/api/v1/auth/logout/'),
+          headers: {'Authorization': 'Token $token'},
+        )
+        .timeout(_requestTimeout);
     _ensureSuccess(response);
   }
 

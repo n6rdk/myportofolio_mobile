@@ -99,7 +99,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     if (value is List) return value.map(_errorValue).join(', ');
     if (value is Map) {
       return value.entries
-          .map((entry) => '${_fieldLabel(entry.key.toString())}: ${_errorValue(entry.value)}')
+          .map(
+            (entry) =>
+                '${_fieldLabel(entry.key.toString())}: ${_errorValue(entry.value)}',
+          )
           .join('; ');
     }
     return value?.toString() ?? '';
@@ -173,19 +176,24 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
         }
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Session expired. Please log in again.')),
+          const SnackBar(
+            content: Text('Session expired. Please log in again.'),
+          ),
         );
         final didLogIn = await ensureLoggedIn(context);
         if (didLogIn && mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Please submit the experience again.')),
+            const SnackBar(
+              content: Text('Please submit the experience again.'),
+            ),
           );
         }
       } else {
         final details = _apiErrorDetails(error.message);
         final normalizedDetails = details.toLowerCase();
         final apiTarget = context.read<ApiClient>().baseUrl;
-        final message = error.statusCode == 403 &&
+        final message =
+            error.statusCode == 403 &&
                 normalizedDetails.contains(
                   'authentication credentials were not provided',
                 )
@@ -216,20 +224,19 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     }
   }
 
-  InputDecoration _decoration(
-    String label, {
-    String? hint,
-    String? helper,
-  }) => InputDecoration(
-    labelText: label,
-    hintText: hint,
-    helperText: helper,
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(27)),
-  );
+  InputDecoration _decoration(String label, {String? hint, String? helper}) =>
+      InputDecoration(
+        labelText: label,
+        hintText: hint,
+        helperText: helper,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(27)),
+      );
 
   String _categoryLabel(String category) =>
-      '${category[0].toUpperCase()}${category.substring(1)}'
-          .replaceAll('-', ' ');
+      '${category[0].toUpperCase()}${category.substring(1)}'.replaceAll(
+        '-',
+        ' ',
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -310,10 +317,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
               const SizedBox(height: 12),
               TextFormField(
                 keyboardType: TextInputType.number,
-                decoration: _decoration(
-                  'Year Ended (Optional)',
-                  hint: '2024',
-                ),
+                decoration: _decoration('Year Ended (Optional)', hint: '2024'),
                 onChanged: (value) => _endedAt = value,
                 validator: _validateEndYear,
               ),

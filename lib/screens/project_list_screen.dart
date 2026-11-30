@@ -96,9 +96,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                     ),
                   )
                 else
-                  ...projects.map(
-                    (project) => _ProjectCard(project: project),
-                  ),
+                  ...projects.map((project) => _ProjectCard(project: project)),
               ],
             ),
           );
@@ -120,9 +118,9 @@ class _ProjectCard extends StatelessWidget {
     if (uri == null ||
         !uri.hasAuthority ||
         (uri.scheme != 'http' && uri.scheme != 'https')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Project URL tidak valid.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Project URL tidak valid.')));
       return;
     }
 
@@ -135,14 +133,13 @@ class _ProjectCard extends StatelessWidget {
         webOnlyWindowName: kIsWeb ? '_self' : null,
       );
       if (opened || !context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Tidak bisa membuka $url')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Tidak bisa membuka $url')));
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal membuka project: $error')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal membuka project: $error')));
     }
   }
 
@@ -232,11 +229,7 @@ class _ProjectCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Icon(
-                        Icons.north_east,
-                        size: 14,
-                        color: colors.tertiary,
-                      ),
+                      Icon(Icons.north_east, size: 14, color: colors.tertiary),
                     ],
                   ),
                 ),

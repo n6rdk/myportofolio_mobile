@@ -25,10 +25,7 @@ class ExperienceDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             _DetailField(label: 'Title', value: experience.title),
-            _DetailField(
-              label: 'Description',
-              value: experience.description,
-            ),
+            _DetailField(label: 'Description', value: experience.description),
             _DetailField(label: 'Category', value: experience.category),
             _DetailField(
               label: 'Thumbnail URL',
