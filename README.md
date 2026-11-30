@@ -1,20 +1,22 @@
 # MyPortfolio Mobile App
 
+[![CI](https://github.com/n6rdk/myportofolio_mobile/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/n6rdk/myportofolio_mobile/actions/workflows/main.yaml)
+
 > Aplikasi mobile portofolio pribadi yang menampilkan informasi singkat pemilik serta menu prototipe untuk melihat atau menambahkan proyek, keahlian, dan pengalaman.
 
 ## About the Project
 
 Project ini merupakan aplikasi portofolio pribadi versi mobile yang dikembangkan sebagai bagian dari penugasan mata kuliah **Pemrograman Berbasis Platform**.
 
-Aplikasi ini dibangun menggunakan Flutter dan merupakan pendamping dari website portofolio berbasis Django yang sudah dibuat sebelumnya. Desain visualnya mengikuti tema gelap yang terinspirasi dari tampilan terminal.
-
-Versi saat ini masih berada pada tahap awal pengembangan (Week 1).
+Aplikasi ini dibangun menggunakan Flutter dan terhubung ke backend Django REST Framework. Aplikasi menampilkan data proyek, skill, dan pengalaman dari API portofolio dengan tema gelap yang terinspirasi dari tampilan terminal.
 
 ## Features
 
-* Tema gelap berbasis Material 3 dengan palet warna kustom.
-* Integrasi Google Fonts menggunakan package `google_fonts`.
-* Warna dan gaya teks diambil dari tema (`Theme.of(context)`) sehingga konsisten di seluruh halaman.
+* Daftar proyek, skill, dan pengalaman yang dimuat dari API.
+* Detail pengalaman yang dibuka dari daftar.
+* Form Experience yang mengirim data menggunakan token DRF; operasi tulis hanya diizinkan untuk superuser.
+* Daftar dengan loading, error/retry, empty state, dan pull-to-refresh.
+* Tema gelap Material 3 dan Google Fonts.
 
 ## Tech Stack
 
@@ -22,36 +24,23 @@ Versi saat ini masih berada pada tahap awal pengembangan (Week 1).
 | ------------------- | ------------------------------------------------------ |
 | Flutter             | Framework untuk membangun aplikasi mobile              |
 | Dart                | Bahasa pemrograman yang digunakan                      |
+| Django REST Framework | Backend API untuk data portofolio dan autentikasi token |
+| `json_serializable` | Mengubah model Dart ke/dari JSON API                   |
+| `http` dan `provider` | Request HTTP dan state autentikasi                     |
 | Material 3          | Sistem desain dan komponen UI                          |
-| google_fonts        | Menyediakan font dari Google Fonts                     |
+| `google_fonts`       | Menyediakan font dari Google Fonts                     |
 
 ## Project Structure
 
 ```text
 myportofolio_mobile/
-├── android/
-├── ios/
 ├── lib/
-│   ├── main.dart
-│   ├── google_text_theme.dart
-│   ├── screens/
-│   │   ├── experience_form.dart
-│   │   ├── menu.dart
-│   │   ├── project_form.dart
-│   │   └── skill_form.dart
-│   └── widgets/
-│       ├── left_drawer.dart
-│       └── project_card.dart
-├── linux/
-├── macos/
-├── test/
-│   └── widget_test.dart
-├── web/
-├── windows/
+│   ├── models/       # Model JSON dan part file hasil code generation
+│   ├── screens/      # Home, daftar/detail, form, dan login
+│   ├── services/     # ApiClient dan AuthState
+│   └── widgets/      # Drawer, kartu aksi, dan auth guard
+├── .github/workflows/main.yaml
 ├── analysis_options.yaml
-├── .metadata
-├── .gitignore
-├── pubspec.lock
 ├── pubspec.yaml
 └── README.md
 ```
@@ -67,26 +56,46 @@ Pastikan sudah memiliki:
 * Android Studio atau VS Code (dengan ekstensi Flutter)
 * Developer Mode aktif (khusus Windows, diperlukan untuk symlink saat build dengan plugin)
 
-### Installation
+### Setup dan menjalankan aplikasi
 
-Clone repository:
+Clone repository mobile dan masuk ke folder proyek:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/n6rdk/myportofolio_mobile.git
 cd myportofolio_mobile
 ```
 
-Install dependencies:
+Install dependencies dan generate model JSON:
 
 ```bash
 flutter pub get
+dart run build_runner build --delete-conflicting-outputs
 ```
 
-Jalankan aplikasi:
+Backend Django yang dipakai aplikasi:
+
+* Repository: <https://github.com/n6rdk/myportofolio>
+* Base URL API PWS: <https://nabila-oktavia51-myportofolio.pws.cs.ui.ac.id>
+* Experience: <https://nabila-oktavia51-myportofolio.pws.cs.ui.ac.id/api/v1/experiences/>
+* Projects: <https://nabila-oktavia51-myportofolio.pws.cs.ui.ac.id/api/v1/projects/>
+* Skills: <https://nabila-oktavia51-myportofolio.pws.cs.ui.ac.id/api/v1/skills/>
+* Login token: `POST /api/v1/auth/token/`
+
+Read pada endpoint daftar bersifat publik. POST memerlukan `Authorization: Token <key>` dan backend membatasi pembuatan data kepada superuser.
+
+Untuk menjalankan Flutter Web terhadap API PWS:
 
 ```bash
-flutter run
+flutter run -d chrome --dart-define=API_BASE_URL=https://nabila-oktavia51-myportofolio.pws.cs.ui.ac.id
 ```
+
+Untuk Android emulator yang memakai backend lokal, default `API_BASE_URL` adalah `http://10.0.2.2:8000`. Untuk APK release terhadap PWS:
+
+```bash
+flutter build apk --release --dart-define=API_BASE_URL=https://nabila-oktavia51-myportofolio.pws.cs.ui.ac.id
+```
+
+Workflow GitHub Actions membaca variable repository `API_BASE_URL` saat membangun APK. Set nilainya ke base URL PWS di **Settings → Secrets and variables → Actions → Variables**. Jangan tambahkan garis miring di akhir URL.
 
 ## Weekly Progress
 
@@ -99,14 +108,22 @@ flutter run
 * Implementasi Tutorial 8.
 
 ### Week 2
+
 * Implementasi Tutorial 9.
-* Menambah form untuk menambah skill & experience dan menambah navigasi ke form tersebut pada Home dan Drawer
+* Menambah form untuk menambah skill & experience dan menambah navigasi ke form tersebut pada Home dan Drawer.
+
+### Week 3
+
+* Implementasi Tutorial 10.
+* Mengintegrasikan data proyek, skill, dan experience dengan API Django REST Framework.
+* Menambahkan autentikasi token untuk operasi tambah (create) yang dibatasi bagi superuser.
+* Menyiapkan GitHub Actions untuk pemeriksaan aplikasi dan build APK release.
 
 ---
 
 # Jawaban Pertanyaan Reflektif
 
-## Tugas 1
+## Tugas 7
 
 > 1. Jelaskan apa yang dimaksud dengan widget tree pada Flutter dan bagaimana hubungan induk-anak (parent-child) bekerja antar-widget!
 
@@ -152,7 +169,7 @@ BuildContext adalah objek yang menunjukkan posisi sebuah widget di dalam widget 
 
 Hot reload adalah fitur Flutter yang menerapkan perubahan kode ke dalam VM dan membangun ulang widget tree tanpa menghilangkan state aplikasi, serta tidak menjalankan ulang main() maupun initState(). Sementara itu, hot restart memulai ulang aplikasi sehingga state sebelumnya akan hilang. Hot restart diperlukan ketika perubahan kode tidak dapat diterapkan hanya dengan hot reload, misalnya perubahan pada inisialisasi aplikasi yang perlu menjalankan ulang main() atau initState(). Full restart diperlukan ketika perubahan juga melibatkan kode native seperti Java, Kotlin, Objective-C, atau Swift, karena proses ini membutuhkan kompilasi ulang.
 
-## Tugas 2
+## Tugas 8
 > 1. Jelaskan perbedaan antara Navigator.push(), Navigator.pushReplacement(), dan Navigator.pop(). Metode apa yang digunakan untuk membuka formulir dari kartu aksi? Jelaskan juga bagaimana opsi Home di drawer membawa pengguna kembali ke halaman utama.
 
 `Navigator.push()` menambahkan route baru di atas stack, sedangkan `Navigator.pushReplacement()` mengganti route saat ini dengan route baru. `Navigator.pop()` menutup route paling atas dan kembali ke halaman sebelumnya. Card **Add Skills** membuka formulir dengan `Navigator.push()`. Opsi **Home** di drawer menggunakan `Navigator.pushReplacement()` untuk mengganti halaman formulir dengan halaman utama.
@@ -169,17 +186,33 @@ Tata letak widget tersebut dipilih agar input formulir tersusun rapi dari atas k
 
 `GlobalKey<FormState>` memberi akses ke state `Form`, `validator` memeriksa tiap input, dan `validate()` menjalankan semua pemeriksaan saat tombol Simpan ditekan. Jika ada yang gagal, pesan kesalahan muncul dan dialog ringkasan tidak muncul. Contohnya, nama experience yang hanya berisi spasi ditolak karena setelah trim(), nilainya kosong. Jenis papan ketik hanya membantu memasukkan format tertentu, ia tidak menjamin nilainya valid, jadi validator tetap diperlukan.
 
+## Tugas 9
+
+> 1. Mengapa menggunakan `@JsonSerializable(fieldRename: FieldRename.snake)` dan `@JsonKey(includeToJson: false)`?
+
+@JsonSerializable(fieldRename: FieldRename.snake) mengubah nama field camelCase di Dart menjadi snake_case agar sesuai dengan serializer Django, misalnya startedAt menjadi started_at. Code generation memastikan pemetaan JSON konsisten saat membaca maupun mengirim data. Sementara itu, @JsonKey(includeToJson: false) mencegah UUID yang dibuat server ikut dikirim kembali saat POST, sehingga ID tetap dikelola oleh server.
+
+> 2. Mengapa `Future` dibuat di `initState()` dan mengapa `ApiClient` melempar `ApiException`?
+
+`Future` dibuat di `initState()` agar request GET tidak terulang setiap kali widget melakukan rebuild. Dengan begitu, `FutureBuilder` menggunakan Future yang sama sampai refresh dilakukan secara sengaja. Sementara itu, `ApiException` mempertahankan status HTTP dan pesan server agar UI dapat menangani error secara spesifik, seperti `401` dengan meminta pengguna login kembali, bukan menganggap respons gagal sebagai data kosong.
+
+> 3. Apa beda `SessionAuthentication` dan `TokenAuthentication` pada aplikasi ini?
+
+`SessionAuthentication` memakai cookie sesi Django dan perlindungan CSRF, cocok untuk halaman web yang login melalui browser. Flutter mengirim request API secara langsung dan memakai token dari `/api/v1/auth/token/` pada header `Authorization: Token <key>`, sehingga tidak bergantung pada cookie sesi browser. Backend tetap mengaktifkan `SessionAuthentication` agar autentikasi halaman web Django tetap berfungsi, sementara `TokenAuthentication` melayani klien API seperti aplikasi mobile.
+
+> 4. Apa peran job `build` dan `build_apk`, dan mengapa `*.g.dart` diabaikan Git?
+
+Job `build` menjalankan code generation, formatting, analyze, dan test. Job `build_apk` berjalan setelah `build` sukses untuk membuat APK release dan mengunggahnya sebagai artifact. File `*.g.dart` diabaikan Git karena merupakan hasil code generation yang dapat dibuat ulang oleh CI, sehingga tidak perlu disimpan sebagai source code.
 ---
 
 # AI Disclosure
 
 Claude digunakan sebagai alat bantu untuk memahami konsep Flutter dan membantu proses pengembangan. Saran Claude ditinjau kembali dan disesuaikan dengan kebutuhan proyek.
 
-Tools AI yang digunakan: Claude
-
 Log penggunaan AI:
 <br>https://claude.ai/share/5e5be8c2-3b3c-431c-ae62-f9ede7904555
 <br>https://claude.ai/share/85921b8c-19d4-499e-a8a3-5aec8a4c3074
+<br>https://claude.ai/share/9a10bde8-cc60-4227-8e38-2139ad7e92ac
 
 ## Peran AI
 
