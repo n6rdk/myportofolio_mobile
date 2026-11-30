@@ -169,7 +169,7 @@ class MyHomePage extends StatelessWidget {
               ),
               const SizedBox(height: 26),
               Text(
-                'Selamat datang di MyPortfolio Mobile!',
+                'Welcome to MyPortfolio Mobile!',
                 style: TextStyle(color: colors.onSurfaceVariant, fontSize: 15),
               ),
               const SizedBox(height: 22),

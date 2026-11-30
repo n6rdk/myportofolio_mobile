@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/models/project.dart';
+import 'package:myportofolio_mobile/screens/project_detail_screen.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
@@ -156,86 +157,100 @@ class _ProjectCard extends StatelessWidget {
         side: BorderSide(color: colors.outline),
       ),
       margin: const EdgeInsets.only(bottom: 18),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: AspectRatio(
-                aspectRatio: 1.85,
-                child: imageUrl.isEmpty
-                    ? ColoredBox(
-                        color: colors.surface,
-                        child: Icon(
-                          Icons.image_not_supported_outlined,
-                          color: colors.onSurfaceVariant,
-                          size: 40,
-                        ),
-                      )
-                    : Image.network(
-                        imageUrl,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                        webHtmlElementStrategy:
-                            imageUrl.contains('drive.google.com')
-                            ? WebHtmlElementStrategy.prefer
-                            : WebHtmlElementStrategy.fallback,
-                        errorBuilder: (context, error, stackTrace) =>
-                            ColoredBox(
-                              color: colors.surface,
-                              child: Icon(
-                                Icons.broken_image_outlined,
-                                color: colors.onSurfaceVariant,
-                                size: 40,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => ProjectDetailScreen(project: project),
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: AspectRatio(
+                  aspectRatio: 1.85,
+                  child: imageUrl.isEmpty
+                      ? ColoredBox(
+                          color: colors.surface,
+                          child: Icon(
+                            Icons.image_not_supported_outlined,
+                            color: colors.onSurfaceVariant,
+                            size: 40,
+                          ),
+                        )
+                      : Image.network(
+                          imageUrl,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          webHtmlElementStrategy:
+                              imageUrl.contains('drive.google.com')
+                              ? WebHtmlElementStrategy.prefer
+                              : WebHtmlElementStrategy.fallback,
+                          errorBuilder: (context, error, stackTrace) =>
+                              ColoredBox(
+                                color: colors.surface,
+                                child: Icon(
+                                  Icons.broken_image_outlined,
+                                  color: colors.onSurfaceVariant,
+                                  size: 40,
+                                ),
                               ),
-                            ),
-                      ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              project.title,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 8),
-            Text(project.techStack, style: TextStyle(color: colors.primary)),
-            const SizedBox(height: 5),
-            Text(project.description),
-            const SizedBox(height: 12),
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => _openProject(context),
-                borderRadius: BorderRadius.circular(3),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 11,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: colors.tertiary),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'VIEW PROJECT',
-                        style: TextStyle(
-                          color: colors.tertiary,
-                          fontWeight: FontWeight.w600,
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.north_east, size: 14, color: colors.tertiary),
-                    ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                project.title,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 8),
+              Text(project.techStack, style: TextStyle(color: colors.primary)),
+              const SizedBox(height: 5),
+              Text(project.description),
+              const SizedBox(height: 12),
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => _openProject(context),
+                  borderRadius: BorderRadius.circular(3),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 11,
+                    ),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: colors.tertiary),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'VIEW PROJECT',
+                          style: TextStyle(
+                            color: colors.tertiary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.north_east,
+                          size: 14,
+                          color: colors.tertiary,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
